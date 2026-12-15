@@ -21,6 +21,8 @@ jobs:
             illuminate: 11.*
           - php: 8.2
             illuminate: 12.*
+          - php: 8.3
+            illuminate: 13.*
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

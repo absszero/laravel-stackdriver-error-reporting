@@ -5,7 +5,7 @@
 
 ## Requirements
 
-Laravel `11.x` ~ `12.x`
+Laravel `11.x` ~ `13.x`
 
 ## Installation
 
