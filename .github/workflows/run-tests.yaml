@@ -5,6 +5,7 @@ on:
     paths:
       - "**.php"
       - "composer.json"
+      - "composer.lock"
       - ".github/workflows/run-tests.yaml"
 
 
@@ -26,7 +27,7 @@ jobs:
             illuminate: 12.*
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -42,7 +43,7 @@ jobs:
         shell: bash
 
       - name: Cache composer dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ${{ steps.env-setup.outputs.dir }}
           key: php-${{ matrix.php }}-illuminate-${{ matrix.illuminate }}-${{ hashFiles('**/composer.json') }}
