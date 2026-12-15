@@ -20,5 +20,9 @@ jobs:
           php phpcs.phar --version
 
       - run: |
-          git diff --name-only ${{ github.event.pull_request.base.sha }} |egrep '\.php$' > .list.txt
-          php phpcs.phar --standard=./phpcs.xml --file-list=./.list.txt
+          git diff --name-only --diff-filter=d ${{ github.event.pull_request.base.sha }} -- '*.php' > .list.txt
+          if [ -s .list.txt ]; then
+            php phpcs.phar --standard=./phpcs.xml --file-list=./.list.txt
+          else
+            echo "No PHP files to lint."
+          fi
