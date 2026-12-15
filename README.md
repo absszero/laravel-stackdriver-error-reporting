@@ -5,22 +5,12 @@
 
 ## Requirements
 
-Laravel `5.1` ~ `12.x`
+Laravel `11.x` ~ `13.x`
 
 ## Installation
 
 1. `composer require absszero/laravel-stackdriver-error-reporting`
-
-    (For PHP7 and before version. please install `v1.8.0`)
 2. This package provides Package Auto-Discovery.
-
-    For Laravel versions before 5.5, you need to add the ServiceProvider in `config/app.php`
-    ```php
-    <?php
-    ...
-    'providers' => [
-        Absszero\ErrorReportingServiceProvider::class,
-    ```
 3. `php artisan vendor:publish --provider="Absszero\ErrorReportingServiceProvider"`
 
 ## Configuration
@@ -40,36 +30,6 @@ Laravel `5.1` ~ `12.x`
                 (new \Absszero\ErrorReporting)->report($e);
             });
     ```
-
-
-3. For Laravel 10 and before versions. Edit `app/Exceptions/Handler.php`.
-
-   For Laravel 9 and after versions.
-
-    ```php
-    <?php
-        public function register()
-        {
-            $this->reportable(function (Throwable $e) {
-                (new \Absszero\ErrorReporting)->report($e);
-            });
-        }
-    ```
-
-    For PHP version before 7, replace `\Throwable` with `\Exception`.
-
-    ```php
-    <?php
-        public function report(\Throwable $exception)
-        {
-            parent::report($exception);
-            if ($this->shouldReport($exception)) {
-                (new \Absszero\ErrorReporting)->report($exception);
-            }
-        }
-    ```
-
-
 
 ## Contributing
 
